@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Admin Panel</title>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+  <h1 class="text-3xl font-bold mb-5">Admin Panel – Upload Book Template</h1>
+
+  <form id="uploadForm" class="bg-white p-6 rounded shadow-md w-96">
+    <label class="font-bold">Title:</label>
+    <input type="text" id="title" required class="w-full border p-2 rounded mb-4">
+
+    <label class="font-bold">Price:</label>
+    <input type="number" id="price" required class="w-full border p-2 rounded mb-4">
+
+    <label class="font-bold">Upload File:</label>
+    <input type="file" id="file" required class="mb-4">
+
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full">
+      Upload Template
+    </button>
+  </form>
+
+  <script>
+    document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        let data = new FormData();
+        data.append("title", document.getElementById("title").value);
+        data.append("price", document.getElementById("price").value);
+        data.append("file", document.getElementById("file").files[0]);
+
+        let req = await fetch("http://localhost:3000/admin/upload", {
+            method: "POST",
+            body: data
+        });
+
+        let res = await req.json();
+        alert(res.message);
+    });
+  </script>
+</body>
+</html>
